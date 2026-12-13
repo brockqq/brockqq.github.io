@@ -1,0 +1,43 @@
+---
+layout: notes
+---
+{% assign articles = site.pages | where: "layout", "post" | where_exp: "p", "p.draft != true" | where_exp: "p", "p.date != nil" | sort: "date" %}
+{% assign prev_post = nil %}
+{% assign next_post = nil %}
+{% for p in articles %}
+  {% if p.url == page.url %}
+    {% assign prev_idx = forloop.index0 | minus: 1 %}
+    {% assign next_idx = forloop.index0 | plus: 1 %}
+    {% if prev_idx >= 0 %}{% assign prev_post = articles[prev_idx] %}{% endif %}
+    {% if next_idx < articles.size %}{% assign next_post = articles[next_idx] %}{% endif %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<article class="wrap note">
+  <header class="note-head">
+    <a class="back" href="{{ '/posts/' | relative_url }}">← 文章</a>
+    {% if page.date %}
+    <div class="meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+    </div>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% assign summary = page.summary | default: page.description %}
+    {% if summary %}<p class="note-summary">{{ summary }}</p>{% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+    <ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% if prev_post or next_post %}
+  <nav class="pager" aria-label="上一篇／下一篇">
+    {% if prev_post %}<a class="prev" href="{{ prev_post.url | relative_url }}"><small>較早</small>{{ prev_post.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_post %}<a class="next" href="{{ next_post.url | relative_url }}"><small>較新</small>{{ next_post.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>

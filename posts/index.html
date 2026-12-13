@@ -1,0 +1,54 @@
+---
+layout: notes
+title: 文章
+description: Brock 的文章：系統現代化、後端架構、開發實務與日常思考。
+---
+{% assign all_posts = site.pages | where: "layout", "post" | where_exp: "p", "p.draft != true" %}
+{% assign dated_posts = all_posts | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
+{% assign undated_posts = all_posts | where_exp: "p", "p.date == nil" %}
+
+<header class="wrap list-head">
+  <h1>文章</h1>
+  <p class="lead">記錄系統設計、開發實務與一些思考。</p>
+</header>
+
+<section class="wrap list">
+  {% if dated_posts.size == 0 and undated_posts.size == 0 %}
+    <p class="empty">還沒有文章。第一篇很快就來。</p>
+  {% else %}
+    {% assign months = dated_posts | group_by_exp: "p", "p.date | date: '%Y 年 %-m 月'" %}
+    {% for m in months %}
+      <h2>{{ m.name }}</h2>
+      <ol class="entries">
+        {% for p in m.items %}
+        <li>
+          <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%m.%d' }}</time>
+          <div class="entry-body">
+            <a href="{{ p.url | relative_url }}">{{ p.title | default: p.name }}</a>
+            {% assign summary = p.summary | default: p.description %}
+            {% if summary %}<p class="summary">{{ summary }}</p>{% endif %}
+            {% if p.tags and p.tags.size > 0 %}<span class="t">{{ p.tags | join: "・" }}</span>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    {% endfor %}
+
+    {% if undated_posts.size > 0 %}
+      <h2>其他</h2>
+      <ol class="entries">
+        {% for p in undated_posts %}
+        <li>
+          <time>—</time>
+          <div class="entry-body">
+            <a href="{{ p.url | relative_url }}">{{ p.title | default: p.name }}</a>
+            {% assign summary = p.summary | default: p.description %}
+            {% if summary %}<p class="summary">{{ summary }}</p>{% endif %}
+            {% if p.tags and p.tags.size > 0 %}<span class="t">{{ p.tags | join: "・" }}</span>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  {% endif %}
+</section>

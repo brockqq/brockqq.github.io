@@ -9,12 +9,10 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
 
-# leetcode/_posts/2026-09-27-two-sum.md -> /leetcode/2026/09/27/two-sum/
-permalink: /:categories/:year/:month/:day/:title/
-
+# posts/article-slug.md -> /posts/article-slug.html
 defaults:
   - scope:
-      path: leetcode
-      type: posts
+      path: posts
+      type: pages
     values:
-      layout: leetcode
+      layout: post
