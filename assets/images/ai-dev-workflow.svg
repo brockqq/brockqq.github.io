@@ -165,8 +165,8 @@
   <!-- Loop 4 -> 4 (DISPUTE) -->
   <path class="edge-loop" d="M 564 578 L 600 578 L 600 536 L 568 536" marker-end="url(#arrow-loop)" />
   <text class="label-loop" x="614" y="544">有 DISPUTE（&lt; 3 輪）</text>
-  <text class="label-sub" x="614" y="563">只帶最新 git diff 與未決項目</text>
-  <text class="label-sub" x="614" y="580">已修正項目直接丟棄</text>
+  <text class="label-sub" x="614" y="563">透過 handoff.md 交接未決項目</text>
+  <text class="label-sub" x="614" y="580">已修正項目直接清掉</text>
 
   <!-- Branch 4 -> 5 (3 rounds unresolved) -->
   <line class="edge-human" x1="254" y1="598" x2="254" y2="668" marker-end="url(#arrow-human)" />
