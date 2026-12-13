@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 905" width="820" height="905" role="img" aria-labelledby="title desc">
+  <title id="title">AI 輔助開發模式流程圖</title>
+  <desc id="desc">從 BDD 鎖定規格出發，經由 Shell 腳本控制的 TDD 與 PITest/jqwik 變異測試迴圈、跨模型對抗審查（Claude vs. Codex，最多 3 輪）、必要時人工介入裁決，最後執行完整回歸測試的開發流程。</desc>
+
+  <style>
+    :root {
+      --bg: #FBFAF6;
+      --zone-bg: #F5F3EC;
+      --ink: #14273B;
+      --ink-soft: #3D5165;
+      --muted: #6B7783;
+      --rule: #D8DBD5;
+      --mark: #8A6A3B;
+      --mark-bg: #F6EFE3;
+      --det-border: #14273B;
+      --det-bg: #F2F5F8;
+      --human-border: #9E4B3B;
+      --human-bg: #FAF0ED;
+      --arrow: #586979;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111C27;
+        --zone-bg: #14212E;
+        --ink: #E9E6DD;
+        --ink-soft: #C3C7C9;
+        --muted: #8E989F;
+        --rule: #2A3947;
+        --mark: #C9A56A;
+        --mark-bg: #26221B;
+        --det-border: #7FA3C4;
+        --det-bg: #182838;
+        --human-border: #D98473;
+        --human-bg: #2B1E1D;
+        --arrow: #96A6B4;
+      }
+    }
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    }
+    .canvas { fill: var(--bg); stroke: var(--rule); stroke-width: 1; }
+    .zone { fill: var(--zone-bg); stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .zone-label { fill: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+
+    .box-det { fill: var(--det-bg); stroke: var(--det-border); stroke-width: 1.6; }
+    .box-ai { fill: var(--mark-bg); stroke: var(--mark); stroke-width: 1.6; }
+    .box-human { fill: var(--human-bg); stroke: var(--human-border); stroke-width: 1.6; }
+
+    .title { fill: var(--ink); font-size: 19px; font-weight: 700; }
+    .step-title { fill: var(--ink); font-size: 15.5px; font-weight: 700; }
+    .step-sub { fill: var(--ink-soft); font-size: 12.5px; }
+
+    .badge-det { fill: var(--det-border); }
+    .badge-ai { fill: var(--mark); }
+    .badge-human { fill: var(--human-border); }
+    .badge-text { fill: var(--bg); font-size: 11px; font-weight: 700; }
+
+    .legend-text { fill: var(--muted); font-size: 12px; }
+    .edge { fill: none; stroke: var(--arrow); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .edge-loop { fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .edge-human { fill: none; stroke: var(--human-border); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    .pill { fill: var(--bg); stroke: var(--rule); stroke-width: 1; }
+    .pill-human { fill: var(--bg); stroke: var(--human-border); stroke-width: 1; }
+    .label-main { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+    .label-sub { fill: var(--muted); font-size: 11.5px; }
+    .label-loop { fill: var(--mark); font-size: 12.5px; font-weight: 700; }
+    .label-human { fill: var(--human-border); font-size: 12px; font-weight: 600; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--arrow)" />
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--mark)" />
+    </marker>
+    <marker id="arrow-human" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--human-border)" />
+    </marker>
+  </defs>
+
+  <!-- 背景框 -->
+  <rect class="canvas" x="0.5" y="0.5" width="819" height="904" rx="10" />
+
+  <!-- 標題與圖例 -->
+  <text class="title" x="32" y="42">AI 輔助開發模式流程</text>
+
+  <g transform="translate(32, 58)">
+    <rect class="box-det" x="0" y="0" width="14" height="14" rx="3" />
+    <text class="legend-text" x="21" y="11.5">確定性工具</text>
+
+    <rect class="box-ai" x="104" y="0" width="14" height="14" rx="3" />
+    <text class="legend-text" x="125" y="11.5">AI 模型實作／審查</text>
+
+    <rect class="zone" x="252" y="0" width="14" height="14" rx="3" />
+    <text class="legend-text" x="273" y="11.5">Shell 腳本編排迴圈</text>
+
+    <rect class="box-human" x="406" y="0" width="14" height="14" rx="3" />
+    <text class="legend-text" x="427" y="11.5">人工裁決</text>
+  </g>
+
+  <!-- Step 1: BDD -->
+  <g>
+    <rect class="box-det" x="134" y="96" width="430" height="72" rx="8" />
+    <rect class="badge-det" x="150" y="111" width="66" height="20" rx="10" />
+    <text class="badge-text" x="183" y="125" text-anchor="middle">確定性</text>
+    <text class="step-title" x="226" y="126">1. BDD 鎖定規格（Cucumber）</text>
+    <text class="step-sub" x="150" y="151">以 .feature（Given-When-Then）定義業務意圖與驗收條件</text>
+  </g>
+
+  <!-- Zone A: Shell TDD + PITest Loop -->
+  <rect class="zone" x="114" y="200" width="686" height="240" rx="10" />
+  <text class="zone-label" x="786" y="220" text-anchor="end">Shell 腳本編排・無狀態單次呼叫（省 60%–80% Token）</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="edge" x1="349" y1="168" x2="349" y2="230" marker-end="url(#arrow)" />
+
+  <!-- Step 2: TDD -->
+  <g>
+    <rect class="box-ai" x="134" y="234" width="430" height="74" rx="8" />
+    <rect class="badge-ai" x="150" y="249" width="58" height="20" rx="10" />
+    <text class="badge-text" x="179" y="263" text-anchor="middle">Claude</text>
+    <text class="step-title" x="218" y="264">2. TDD 迭代實作</text>
+    <text class="step-sub" x="150" y="289">依規格跑 紅燈 → 綠燈 → 重構，搭配 @ParameterizedTest</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="edge" x1="349" y1="308" x2="349" y2="346" marker-end="url(#arrow)" />
+
+  <!-- Step 3: PITest + jqwik -->
+  <g>
+    <rect class="box-det" x="134" y="348" width="430" height="74" rx="8" />
+    <rect class="badge-det" x="150" y="363" width="66" height="20" rx="10" />
+    <text class="badge-text" x="183" y="377" text-anchor="middle">確定性</text>
+    <text class="step-title" x="226" y="378">3. 每輪變異測試（PITest + jqwik）</text>
+    <text class="step-sub" x="150" y="403">增量變異殺傷 ＋ Property-Based 覆蓋邊界，壓回 10–20 個案例</text>
+  </g>
+
+  <!-- Loop 3 -> 2 (SURVIVED) -->
+  <path class="edge-loop" d="M 564 385 L 600 385 L 600 271 L 568 271" marker-end="url(#arrow-loop)" />
+  <text class="label-loop" x="614" y="318">有 SURVIVED 變異</text>
+  <text class="label-sub" x="614" y="337">awk 精簡 mutations.csv</text>
+  <text class="label-sub" x="614" y="354">只傳檔名、行號與變異類型</text>
+
+  <!-- Zone B: Shell Cross-Model Review Loop -->
+  <rect class="zone" x="114" y="482" width="686" height="136" rx="10" />
+  <text class="zone-label" x="786" y="502" text-anchor="end">Shell 腳本編排・跨模型審查迴圈（上限 3 輪）</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line class="edge" x1="349" y1="422" x2="349" y2="510" marker-end="url(#arrow)" />
+  <rect class="pill" x="281" y="449" width="136" height="24" rx="12" />
+  <text class="label-sub" x="349" y="465" text-anchor="middle">每輪通過、完成實作</text>
+
+  <!-- Step 4: Cross-model Review -->
+  <g>
+    <rect class="box-ai" x="134" y="514" width="430" height="84" rx="8" />
+    <rect class="badge-ai" x="150" y="529" width="114" height="20" rx="10" />
+    <text class="badge-text" x="207" y="543" text-anchor="middle">Claude vs. Codex</text>
+    <text class="step-title" x="274" y="544">4. 跨模型對抗審查</text>
+    <text class="step-sub" x="150" y="569">Codex 專抓併發競態、冪等性、異常邊界與空殼 Step</text>
+    <text class="step-sub" x="150" y="587">Claude 認同即以 TDD 修正，不認同則提技術理由進下一輪</text>
+  </g>
+
+  <!-- Loop 4 -> 4 (DISPUTE) -->
+  <path class="edge-loop" d="M 564 578 L 600 578 L 600 536 L 568 536" marker-end="url(#arrow-loop)" />
+  <text class="label-loop" x="614" y="544">有 DISPUTE（&lt; 3 輪）</text>
+  <text class="label-sub" x="614" y="563">只帶最新 git diff 與未決項目</text>
+  <text class="label-sub" x="614" y="580">已修正項目直接丟棄</text>
+
+  <!-- Branch 4 -> 5 (3 rounds unresolved) -->
+  <line class="edge-human" x1="254" y1="598" x2="254" y2="668" marker-end="url(#arrow-human)" />
+  <rect class="pill-human" x="196" y="631" width="116" height="24" rx="12" />
+  <text class="label-human" x="254" y="647" text-anchor="middle">3 輪仍有分歧</text>
+
+  <!-- Step 5: Human-in-the-loop -->
+  <g>
+    <rect class="box-human" x="134" y="672" width="240" height="76" rx="8" />
+    <rect class="badge-human" x="150" y="687" width="66" height="20" rx="10" />
+    <text class="badge-text" x="183" y="701" text-anchor="middle">人工裁決</text>
+    <text class="step-title" x="226" y="702">5. 人工介入拍板</text>
+    <text class="step-sub" x="150" y="728">裁決需求模糊地帶或架構取捨</text>
+  </g>
+
+  <!-- Return path 5 -> 2 (Left rail, zero crossings) -->
+  <path class="edge-human" d="M 134 710 L 56 710 L 56 271 L 130 271" marker-end="url(#arrow-human)" />
+  <rect class="pill-human" x="12" y="458" width="88" height="44" rx="8" />
+  <text class="label-human" x="56" y="476" text-anchor="middle">拍板後回</text>
+  <text class="label-human" x="56" y="493" text-anchor="middle">TDD 修正</text>
+
+  <!-- Branch 4 -> 6 (NO_ISSUES) -->
+  <line class="edge" x1="468" y1="598" x2="468" y2="790" marker-end="url(#arrow)" />
+  <rect class="pill" x="398" y="688" width="140" height="44" rx="8" />
+  <text class="label-main" x="468" y="707" text-anchor="middle">NO_ISSUES</text>
+  <text class="label-sub" x="468" y="724" text-anchor="middle">達成共識・提前終止</text>
+
+  <!-- Step 6: Full Regression -->
+  <g>
+    <rect class="box-det" x="134" y="794" width="430" height="78" rx="8" />
+    <rect class="badge-det" x="150" y="809" width="66" height="20" rx="10" />
+    <text class="badge-text" x="183" y="823" text-anchor="middle">確定性</text>
+    <text class="step-title" x="226" y="824">6. 完整回歸測試</text>
+    <text class="step-sub" x="150" y="849">執行 Cucumber ＋ 完整測試套件，以 Exit Code 確認無回歸問題</text>
+  </g>
+</svg>
