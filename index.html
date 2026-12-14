@@ -193,23 +193,22 @@ footer .links{margin-top:14px}
       <p class="lead">每一段都在處理同一件事：讓不同的系統、不同的單位，可靠地一起運作。</p>
 
       <div class="row">
-        <div class="when">2023 – 至今<small>台北</small></div>
+        <div class="when">2023 – 至今<small>台中</small></div>
         <div>
           <h3>富邦媒體科技（momo）</h3>
           <div class="role">高級工程師 / 專案負責人</div>
           <ul>
-            <li>主導核心商品系統由 JSP / Servlet 單體架構，零停機遷移為服務化、前後端分離架構；重劃模組邊界、清理技術債，新需求開發與維護時程縮短約 80%</li>
-            <li>導入 APISIX 取代單一 VIP 映射，建立灰度與金絲雀發布，核心系統版本迭代零停機</li>
-            <li>主導中台核心功能：以 Event Sourcing 解決高頻同步的鎖競爭，以 Bloom Filter 與多層快取解決快取穿透</li>
-            <li>建置全鏈路追蹤、日誌管線與歷史日誌歸檔，並整合 Jenkins、SonarQube 等品質閘門</li>
-            <li>資安前瞻 PoC：SRP 與 Passkey 無密碼驗證、後量子密碼學</li>
-            <li>負責架構制定、需求釐清、Code Review 與資淺工程師的技術培養</li>
+            <li>協助課長統籌約 5 人後端團隊的專案規劃、架構升級、技術導入與 Code Review，並與前端負責人（約 4 人）協作推進交付；直接對接業務拆解需求、評估難易度，主動協商分階段上線</li>
+            <li>主導百萬級商品提品系統現代化，由 JSP / Servlet 單體零停機遷移至 Spring Modulith + Vue；導入 API-First、Mock Service 與 APISIX URI 版本導流，解除單人串行改動瓶頸、實現前後端並行開發，開發與維護時程縮短約 80%</li>
+            <li>負責涵蓋內部營運與前台消費者的中台核心功能，針對每分鐘數萬筆的高頻狀態同步導入 Event Sourcing（append-only），消除資料庫寫入鎖競爭</li>
+            <li>建置全鏈路追蹤、日誌管線與歷史日誌長期歸檔，並整合 Jenkins、SonarQube、Selenium 建立發布前品質閘門與自動化回歸驗證</li>
+            <li>為提升 App 安全性，主動評估並完成 SRP、Passkey（無密碼驗證）與後量子密碼學三項完整 PoC 及評估報告，持續推動導入 App</li>
           </ul>
         </div>
       </div>
 
       <div class="row">
-        <div class="when">2021 – 2023</div>
+        <div class="when">2021 – 2023<small>台中</small></div>
         <div>
           <h3>台灣新蛋（Newegg）</h3>
           <div class="role">資深工程師</div>
@@ -221,7 +220,7 @@ footer .links{margin-top:14px}
       </div>
 
       <div class="row">
-        <div class="when">2015 – 2021</div>
+        <div class="when">2015 – 2021<small>台北</small></div>
         <div>
           <h3>關貿網路（Tradevan）</h3>
           <div class="role">資深工程師 / 專案負責人</div>
@@ -234,7 +233,7 @@ footer .links{margin-top:14px}
       </div>
 
       <div class="row">
-        <div class="when">2012 – 2015</div>
+        <div class="when">2012 – 2015<small>台北</small></div>
         <div>
           <h3>春源鋼鐵</h3>
           <div class="role">系統工程師</div>
@@ -299,16 +298,6 @@ footer .links{margin-top:14px}
           <div><h4>結果</h4><p>業務主動維護規則；QA 當測試案例、PM 用來理解系統、新人拿來當文件。爭議從「當初怎麼講的」變成「規則寫在這裡」。</p></div>
         </div>
         <blockquote>與其要求對方改變工作方式，不如把工具接到他們原本的方式上。</blockquote>
-      </article>
-
-      <article class="proj">
-        <header><h3>Kata 社區：多社區住戶服務平台</h3><span class="where">個人專案　2026</span></header>
-        <div class="pal">
-          <div><h4>問題</h4><p>一個平台服務多個社區，每個社區各有成員、公告、行事曆與零用金。權限分平台與社區兩層；重複活動要跨時區、跨日光節約時間都算對；零用金是真的錢，多人同時操作時帳必須對得上，而且要查得到誰改了什麼。</p></div>
-          <div><h4>做法</h4><p>Spring Boot 4 + Vue 3。權限檢查集中在單一入口；重複活動依時區展開，查詢時直接跳到需要的區段；零用金以鎖讓撥補與修改依序執行，並留下只增不改的異動紀錄；活動以版本號防止互相覆蓋。以 Claude Code 協作開發，完成後依 Google L6 標準做全專案 review，分批修正。</p></div>
-          <div><h4>結果</h4><p>後端 67 個測試，包含可重現的並發測試，以及「跳段展開」與「完整展開」的等價測試，並逐一刻意破壞程式，確認測試真的抓得到錯誤。正式環境缺少密鑰時拒絕啟動，登入有多維度的頻率限制。</p></div>
-        </div>
-        <blockquote>涉及錢的地方，要隨時答得出「誰、在什麼時候、把什麼改成什麼」。</blockquote>
       </article>
     </div>
   </section>
