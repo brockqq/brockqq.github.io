@@ -111,7 +111,7 @@
 
   <!-- Zone A: Shell TDD + PITest Loop -->
   <rect class="zone" x="114" y="200" width="686" height="240" rx="10" />
-  <text class="zone-label" x="786" y="220" text-anchor="end">Shell 腳本編排・無狀態單次呼叫（省 60%–80% Token）</text>
+  <text class="zone-label" x="786" y="220" text-anchor="end">Shell 腳本編排・無狀態單次呼叫（降低 Token 消耗）</text>
 
   <!-- Arrow 1 -> 2 -->
   <line class="edge" x1="349" y1="168" x2="349" y2="230" marker-end="url(#arrow)" />
