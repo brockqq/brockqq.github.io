@@ -253,11 +253,11 @@ footer .links{margin-top:14px}
       <p class="lead">每個專案都照同一個順序寫：當時的問題、我怎麼做、最後改變了什麼。</p>
 
       <article class="proj">
-        <header><h3>核心商品系統的服務化與零停機遷移</h3><span class="where">momo　2025 – 2026</span></header>
+        <header><h3>核心商品提品系統的服務化與零停機遷移</h3><span class="where">momo　2025 – 2026</span></header>
         <div class="pal">
-          <div><h4>問題</h4><p>跑了十多年的 JSP / Servlet 單體系統，前後端綁定，前端人力無法參與改版；單一 VIP 映射無法做流量控管；而且是不能停機的核心系統。</p></div>
-          <div><h4>做法</h4><p>先在既有流程加上追蹤，用真實流量找出最常用與最值得改的區塊；以 DDD 劃分模組邊界；導入 APISIX 與 Apollo Config；在舊入口加上開關，新舊流程可隨時切換。</p></div>
-          <div><h4>結果</h4><p>零停機完成第一階段遷移，解除長年技術債，新需求開發與維護時程縮短約 80%。前端人力於 2026 年進場，接手完成前後端分離，驗證了當初提案的判斷。</p></div>
+          <div><h4>問題</h4><p>跑了十多年的 JSP / Servlet 單體系統，前後端緊耦合，加欄位或改邏輯只能派工給同一個人，無法平行開發，前端人力也無法參與改版；單一 VIP 映射無法做流量控管；而且是支撐百萬級商品、不能停機的核心系統。</p></div>
+          <div><h4>做法</h4><p>先在既有流程加上追蹤，用真實流量找出最常用與最值得改的區塊；以 DDD 與 Spring Modulith 重劃模組邊界，採 API-First 提供 Mock Service 讓 Vue 前端並行開發；導入 APISIX（依 URI 版本號導流）與 Apollo Config，在舊入口加上開關，新舊流程可隨時切換回退。</p></div>
+          <div><h4>結果</h4><p>零停機完成第一階段遷移，解除長年技術債與單人排程瓶頸；前端人力於 2026 年進場並行接手、完成前後端分離，新需求開發與維護時程縮短約 80%。</p></div>
         </div>
         <blockquote>先有觀測能力，才知道要動什麼；先有回退能力，才敢動。</blockquote>
       </article>
@@ -267,27 +267,17 @@ footer .links{margin-top:14px}
         <div class="pal">
           <div><h4>問題</h4><p>服務拆分後，問題橫跨多個服務難以定位；日誌只保留一個月，但電商的問題常在數個月後才浮現；回歸驗證仰賴人工。</p></div>
           <div><h4>做法</h4><p>SkyWalking 與 Elasticsearch 全鏈路追蹤；以 Vector 取代 Filebeat；Parquet 結合 DuckDB 做歷史日誌歸檔；Jenkins、SonarQube、JUnit、Selenium 串成發布前的品質閘門。</p></div>
-          <div><h4>結果</h4><p>跨服務問題可依鏈路定位；單一服務每日約 1GB 的日誌壓縮到約 100MB（省下近九成），得以長期保存並用 SQL 查詢；自動檢核取代每日人工巡視。</p></div>
+          <div><h4>結果</h4><p>跨服務問題可依鏈路定位；單一服務每日約 1GB 的日誌壓縮到約 100MB（省下近九成），得以長期保存並用 SQL 查詢；發布前由自動化回歸驗證把關，不再仰賴人工逐項確認。</p></div>
         </div>
       </article>
 
       <article class="proj">
-        <header><h3>中台高頻資料同步與快取防護</h3><span class="where">momo</span></header>
+        <header><h3>中台高頻資料同步架構</h3><span class="where">momo</span></header>
         <div class="pal">
-          <div><h4>問題</h4><p>高頻的狀態同步，每次都更新同一筆資料，造成資料庫的鎖競爭；查詢不存在的品號會穿過快取直接打到資料庫，無效請求一多，底層負載就跟著上升。</p></div>
-          <div><h4>做法</h4><p>以 Event Sourcing 改為只新增（append-only）的寫入，再聚合出目前狀態；把全量品號預載進 Bloom Filter 當第一道防線，後面接本機快取、Redis 分散式快取與資料庫的多層驗證。</p></div>
-          <div><h4>結果</h4><p>寫入不再互相搶鎖；無效請求在最前面就被擋下，快取穿透的問題消失，資料庫負載大幅下降。</p></div>
+          <div><h4>問題</h4><p>面對每分鐘數萬筆的狀態同步需求（如閱讀紀錄、資料夾等高頻異動），若採傳統同步 API 直接原地更新同一筆資料，高併發執行緒會造成嚴重的資料庫鎖競爭。</p></div>
+          <div><h4>做法</h4><p>在設計階段即避免同步原地更新，改採 Event Sourcing 將寫入轉為只新增（append-only）的事件流，後端再透過非同步消費，依定期或事件觸發機制聚合出最新狀態。</p></div>
+          <div><h4>結果</h4><p>在架構設計階段就避開高併發搶鎖瓶頸，每分鐘數萬筆寫入不再互相阻塞，維持穩定的吞吐與系統回應速度。</p></div>
         </div>
-      </article>
-
-      <article class="proj">
-        <header><h3>EC 商品共用平台</h3><span class="where">關貿網路</span></header>
-        <div class="pal">
-          <div><h4>問題</h4><p>企業客戶要把商品資料推送到多個外部通路，每個通路的規格都不同，每接一個就是一次客製開發。</p></div>
-          <div><h4>做法</h4><p>完成第一個客戶的串接後，主動向業務提議抽成共用平台：對外提供統一 API，把各通路的差異收在平台內部。</p></div>
-          <div><h4>結果</h4><p>新客戶與新通路只要呼叫同一組 API。整合成本從隨通路數成長，變成一次性的平台投資。</p></div>
-        </div>
-        <blockquote>B2B 整合最大的成本不在第一次串接，而在後續每一家的差異都要長期維護。</blockquote>
       </article>
 
       <article class="proj">
@@ -298,6 +288,16 @@ footer .links{margin-top:14px}
           <div><h4>結果</h4><p>業務主動維護規則；QA 當測試案例、PM 用來理解系統、新人拿來當文件。爭議從「當初怎麼講的」變成「規則寫在這裡」。</p></div>
         </div>
         <blockquote>與其要求對方改變工作方式，不如把工具接到他們原本的方式上。</blockquote>
+      </article>
+
+      <article class="proj">
+        <header><h3>EC 商品共用平台</h3><span class="where">關貿網路</span></header>
+        <div class="pal">
+          <div><h4>問題</h4><p>企業客戶要把商品資料推送到多個外部通路，每個通路的規格都不同，每接一個就是一次客製開發。</p></div>
+          <div><h4>做法</h4><p>完成第一個客戶的串接後，主動向業務提議抽成共用平台：對外提供統一 API，把各通路的差異收在平台內部。</p></div>
+          <div><h4>結果</h4><p>新客戶與新通路只要呼叫同一組 API。整合成本從隨通路數成長，變成一次性的平台投資。</p></div>
+        </div>
+        <blockquote>B2B 整合最大的成本不在第一次串接，而在後續每一家的差異都要長期維護。</blockquote>
       </article>
     </div>
   </section>
