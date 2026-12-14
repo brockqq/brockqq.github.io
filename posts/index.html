@@ -16,11 +16,11 @@ description: Brock 的文章：系統現代化、後端架構、開發實務與�
   {% if dated_posts.size == 0 and undated_posts.size == 0 %}
     <p class="empty">還沒有文章。第一篇很快就來。</p>
   {% else %}
-    {% assign months = dated_posts | group_by_exp: "p", "p.date | date: '%Y 年 %-m 月'" %}
-    {% for m in months %}
-      <h2>{{ m.name }}</h2>
+    {% assign years = dated_posts | group_by_exp: "p", "p.date | date: '%Y 年'" %}
+    {% for y in years %}
+      <h2>{{ y.name }}</h2>
       <ol class="entries">
-        {% for p in m.items %}
+        {% for p in y.items %}
         <li>
           <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%m.%d' }}</time>
           <div class="entry-body">

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -6,20 +8,21 @@
 <title>Brock｜資深後端工程師・平台工程｜台中</title>
 
 <link rel="canonical" href="https://brockqq.github.io/">
+<link rel="alternate" type="application/atom+xml" title="Brock" href="{{ '/feed.xml' | relative_url }}">
 <meta name="author" content="Brock">
-<meta name="description" content="Brock，十年以上 Java 後端與系統架構經驗。專注於系統現代化、微服務與平台工程、跨系統整合與對帳設計。現居台中。">
-<meta name="keywords" content="Brock, Java, Spring Boot, 微服務, DDD, 平台工程, Legacy Modernization, Event Sourcing, AS400, IBM MQ, Vue 3, 後端工程師, 台中">
+<meta name="description" content="Brock，十餘年 Java 後端與系統架構經驗。專注於系統現代化、微服務與平台工程、跨系統整合與高併發資料同步。現居台中。">
+<meta name="keywords" content="Brock, Java, Spring Boot, Spring Modulith, 微服務, DDD, 平台工程, Legacy Modernization, Event Sourcing, APISIX, SkyWalking, BDD, AS400, IBM MQ, Vue 3, 後端工程師, 台中">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="Brock">
 <meta property="og:title" content="Brock｜資深後端工程師・平台工程">
-<meta property="og:description" content="讓還在運轉的系統，可以安全地改變。十年以上 Java 後端、系統現代化與平台工程經驗。">
+<meta property="og:description" content="讓還在運轉的系統，可以安全地改變。十餘年 Java 後端、系統現代化與平台工程經驗。">
 <meta property="og:url" content="https://brockqq.github.io/">
-<!-- 有 1200x630 的分享圖再打開這兩行 -->
+<!-- 有 1200x630 的分享圖再打開下面兩行，並將 twitter:card 改為 summary_large_image -->
 <!-- <meta property="og:image" content="https://brockqq.github.io/og-image.png"> -->
 <!-- <meta name="twitter:image" content="https://brockqq.github.io/og-image.png"> -->
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 
 <style>
@@ -56,7 +59,6 @@ a:hover{color:var(--mark)}
 :focus-visible{outline:2px solid var(--mark); outline-offset:3px; border-radius:2px}
 
 .wrap{max-width:1040px; margin:0 auto; padding:0 28px}
-.read{max-width:680px}
 
 /* nav */
 nav{
@@ -70,12 +72,11 @@ nav .me{font-weight:700; text-decoration:none; font-size:16px}
 nav ul{list-style:none; display:flex; gap:26px; font-size:15px}
 nav ul a{text-decoration:none; color:var(--ink-soft)}
 nav ul a:hover{color:var(--mark)}
-@media (max-width:640px){ nav ul{gap:16px; font-size:14px} nav ul li.hide-s{display:none} }
+@media (max-width:640px){ nav ul{gap:16px; font-size:14px} }
 
 /* hero */
 .hero{padding:96px 0 72px}
 .hero h1{font-size:clamp(44px,7vw,76px); line-height:1.08; font-weight:700; letter-spacing:-.01em}
-.hero .en{display:block; font-family:var(--serif); font-weight:400; font-size:.46em; color:var(--muted); margin-top:10px; letter-spacing:0}
 .thesis{font-size:clamp(22px,2.6vw,28px); line-height:1.6; margin-top:40px; max-width:22em; font-weight:600}
 .hero .intro{color:var(--ink-soft); margin-top:18px; max-width:36em}
 .links{display:flex; flex-wrap:wrap; gap:22px; margin-top:30px; font-size:16px}
@@ -136,6 +137,20 @@ p + p{margin-top:16px}
 @media (max-width:760px){ .pal{grid-template-columns:1fr; gap:20px} }
 
 
+/* recent posts */
+.recent-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px 24px; margin-bottom:12px}
+.recent-head h2{margin-bottom:0}
+.recent-head .more{font-size:15px; color:var(--ink-soft); text-decoration:none}
+.recent-head .more:hover{color:var(--mark)}
+.recent{list-style:none}
+.recent li{display:grid; grid-template-columns:150px 1fr; gap:28px; padding:24px 0; border-top:1px solid var(--rule)}
+.recent li:first-child{border-top:none; padding-top:0}
+.recent time{font-family:var(--serif); color:var(--mark); font-size:15px; font-variant-numeric:tabular-nums}
+.recent a{font-size:19px; font-weight:650; line-height:1.45; text-decoration:none}
+.recent a:hover{text-decoration:underline}
+.recent p{margin-top:6px; font-size:16px; color:var(--ink-soft); max-width:42em}
+@media (max-width:640px){ .recent li{grid-template-columns:1fr; gap:4px} }
+
 /* stack */
 dl.stack{display:grid; grid-template-columns:170px 1fr; gap:14px 26px; max-width:860px}
 dl.stack dt{font-weight:650}
@@ -167,7 +182,7 @@ footer .links{margin-top:14px}
       <h1>Brock</h1>
       <p class="thesis">讓還在運轉的系統，可以安全地改變。</p>
       <p class="intro">
-        資深後端工程師，十年以上 Java 後端與系統架構經驗。
+        資深後端工程師，十餘年 Java 後端與系統架構經驗。
         從 AS400 主機整合、企業 B2B 客製整合，走到大型電商的平台工程與系統現代化。現居台中。
       </p>
       <div class="links">
@@ -180,7 +195,7 @@ footer .links{margin-top:14px}
         <ol>
           <li><div class="yr">2012</div><div class="co">春源鋼鐵</div><div class="did">主機與開放系統介接</div></li>
           <li><div class="yr">2015</div><div class="co">關貿網路</div><div class="did">企業客戶 B2B 整合</div></li>
-          <li><div class="yr">2021</div><div class="co">台灣新蛋</div><div class="did">電商內部系統與監控</div></li>
+          <li><div class="yr">2021</div><div class="co">台灣新蛋</div><div class="did">戰情室系統與自動監控</div></li>
           <li><div class="yr">2023</div><div class="co">富邦媒體 momo</div><div class="did">平台工程與系統現代化</div></li>
         </ol>
       </div>
@@ -303,20 +318,45 @@ footer .links{margin-top:14px}
     </div>
   </section>
 
+  {% assign recent_posts = site.pages | where: "layout", "post" | where_exp: "p", "p.draft != true" | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
+  {% if recent_posts.size > 0 %}
+  <section id="writing">
+    <div class="wrap">
+      <div class="recent-head">
+        <h2>近期文章</h2>
+        <a class="more" href="{{ '/posts/' | relative_url }}">全部文章 →</a>
+      </div>
+      <p class="lead">記錄系統設計、品質工程與 AI 輔助開發的實務筆記。</p>
+      <ol class="recent">
+        {% for p in recent_posts limit: 3 %}
+        <li>
+          <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%Y.%m.%d' }}</time>
+          <div>
+            <a href="{{ p.url | relative_url }}">{{ p.title | default: p.name }}</a>
+            {% assign summary = p.summary | default: p.description %}
+            {% if summary %}<p>{{ summary }}</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+  {% endif %}
+
   <section id="stack">
     <div class="wrap">
       <h2>技術</h2>
       <p class="lead">依實際使用深度排列。</p>
       <dl class="stack">
-        <dt>後端與架構</dt><dd>Java、Spring Boot、Spring Modulith、Domain-Driven Design、Event Sourcing、Event-Driven Architecture、Spring Security / JWT、JPA、gRPC、Docker</dd>
+        <dt>後端與架構</dt><dd>Java、Spring Boot、Spring Modulith、Domain-Driven Design、Event Sourcing、Event-Driven Architecture、Spring Security / JWT、WebSocket、JPA、gRPC、Docker</dd>
         <dt>網關與配置</dt><dd>APISIX、Apollo Config、灰度發布、金絲雀與藍綠部署</dd>
         <dt>可觀測性</dt><dd>SkyWalking、Elasticsearch、Vector、Parquet、DuckDB</dd>
-        <dt>CI/CD 與品質</dt><dd>Jenkins、SonarQube、JUnit、Git、Maven、Cucumber、Selenium、JMeter、K6</dd>
+        <dt>CI/CD 與品質</dt><dd>Jenkins、SonarQube、JUnit、Git、Maven、Cucumber、PITest、jqwik、Selenium、JMeter、K6</dd>
         <dt>資料庫</dt><dd>Oracle、DB2、MySQL、SQL Server、Redis</dd>
         <dt>前端</dt><dd>Vue 3、Vite、Pinia、Vitest</dd>
         <dt>系統整合</dt><dd>IBM MQ、AS400（CLP / RPG）、JSP / Servlet、Struts</dd>
         <dt>資安</dt><dd>SRP、Passkey（WebAuthn / FIDO）、後量子密碼學（ML-KEM、ML-DSA）</dd>
-        <dt>開發方式</dt><dd>AI 協作開發（Claude Code）</dd>
+        <dt>開發方式</dt><dd>BDD / TDD、AI 協作開發（Claude Code、Codex）</dd>
       </dl>
     </div>
   </section>
@@ -344,8 +384,9 @@ footer .links{margin-top:14px}
       <a href="mailto:brockqq@protonmail.com">brockqq@protonmail.com</a>
       <a href="https://github.com/brockqq">GitHub</a>
       <a href="https://www.linkedin.com/in/brocklin1987/">LinkedIn</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </div>
-    <p style="margin-top:28px; font-size:13px">© 2026 Brock</p>
+    <p style="margin-top:28px; font-size:13px">© {{ site.time | date: '%Y' }} Brock</p>
   </div>
 </footer>
 
