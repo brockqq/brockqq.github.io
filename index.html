@@ -213,11 +213,11 @@ footer .links{margin-top:14px}
           <h3>富邦媒體科技（momo）</h3>
           <div class="role">高級工程師 / 專案負責人</div>
           <ul>
-            <li>協助課長統籌約 5 人後端團隊的專案規劃、架構升級、技術導入與 Code Review，並與前端負責人（約 4 人）協作推進交付；直接對接業務拆解需求、評估難易度，主動協商分階段上線</li>
+            <li>負責統籌約 5 人後端團隊的專案規劃、架構升級、技術導入與 Code Review，並與前端負責人（約 4 人）協作推進交付；直接對接業務拆解需求、評估難易度，主動協商分階段上線</li>
             <li>主導百萬級商品提品系統現代化，由 JSP / Servlet 單體零停機遷移至 Spring Modulith + Vue；導入 API-First、Mock Service 與 APISIX URI 版本導流，解除單人串行改動瓶頸、實現前後端並行開發，開發與維護時程縮短約 80%</li>
             <li>負責涵蓋內部營運與前台消費者的中台核心功能，針對每分鐘數萬筆的高頻狀態同步導入 Event Sourcing（append-only），消除資料庫寫入鎖競爭</li>
             <li>建置全鏈路追蹤、日誌管線與歷史日誌長期歸檔，並整合 Jenkins、SonarQube、Selenium 建立發布前品質閘門與自動化回歸驗證</li>
-            <li>為提升 App 安全性，主動評估並完成 SRP、Passkey（無密碼驗證）與後量子密碼學三項完整 PoC 及評估報告，持續推動導入 App</li>
+            <li>主動研究無密碼驗證與後量子密碼學等新一代資安技術，完成多項 PoC 與技術評估報告</li>
           </ul>
         </div>
       </div>
@@ -290,7 +290,7 @@ footer .links{margin-top:14px}
       <article class="proj">
         <header><h3>中台高頻資料同步架構</h3><span class="where">momo</span></header>
         <div class="pal">
-          <div><h4>問題</h4><p>面對每分鐘數萬筆的狀態同步需求（如閱讀紀錄、資料夾等高頻異動），若採傳統同步 API 直接原地更新同一筆資料，高併發執行緒會造成嚴重的資料庫鎖競爭。</p></div>
+          <div><h4>問題</h4><p>面對每分鐘數萬筆的高頻狀態同步需求，若採傳統同步 API 直接原地更新同一筆資料，高併發執行緒會造成嚴重的資料庫鎖競爭。</p></div>
           <div><h4>做法</h4><p>在設計階段即避免同步原地更新，改採 Event Sourcing 將寫入轉為只新增（append-only）的事件流，後端再透過非同步消費，依定期或事件觸發機制聚合出最新狀態。</p></div>
           <div><h4>結果</h4><p>在架構設計階段就避開高併發搶鎖瓶頸，每分鐘數萬筆寫入不再互相阻塞，維持穩定的吞吐與系統回應速度。</p></div>
         </div>

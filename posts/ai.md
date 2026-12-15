@@ -74,11 +74,11 @@ tags: [後端, 架構, AI開發, TDD, 品質工程]
 
 ### 2. 精簡 PITest 報告
 
-不把幾千行 Maven Log 直接丟給模型，而是讓 PITest 輸出 `mutations.csv`，用 `tr -d '\r'` 清掉換行符後，透過 `awk` 只抽出 `SURVIVED` 的 `檔名:行號 [方法] -> 變異類型`，把幾千 Token 壓成幾行純文字：
+不把幾千行 Maven Log 直接丟給模型，而是讓 PITest 輸出 `mutations.csv`，用 `tr -d '\r'` 清掉 Windows 行尾的 CR（`\r`）後，透過 `awk` 只抽出 `SURVIVED` 的 `檔名:行號 [方法] -> 變異類型`，把幾千 Token 壓成幾行純文字（需在 PITest 的 `outputFormats` 加入 `CSV`，並設定 `timestampedReports=false`，報告路徑才會固定）：
 
 ```bash
 tr -d '\r' < target/pit-reports/mutations.csv \
-  | awk -F',' '$6 == "SURVIVED" { printf "%s:%s [%s] -> %s\n", $1, $5, $3, $4 }'
+  | awk -F',' '$6 == "SURVIVED" { printf "%s:%s [%s] -> %s\n", $1, $5, $4, $3 }'
 ```
 
 ### 3. 透過 `handoff.md` 只帶未解決的審查項目
