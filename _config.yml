@@ -12,10 +12,11 @@ kramdown:
 plugins:
   - jekyll-sitemap
 
-# posts/article-slug.md -> /posts/article-slug.html
+# 文章放在 _posts/YYYY-MM-DD-slug.md，輸出為 /posts/slug.html
 defaults:
   - scope:
-      path: posts
-      type: pages
+      path: ""
+      type: posts
     values:
       layout: post
+      permalink: /posts/:slug.html

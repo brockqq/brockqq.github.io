@@ -1,18 +1,8 @@
 ---
 layout: notes
 ---
-{% assign articles = site.pages | where: "layout", "post" | where_exp: "p", "p.draft != true" | where_exp: "p", "p.date != nil" | sort: "date" %}
-{% assign prev_post = nil %}
-{% assign next_post = nil %}
-{% for p in articles %}
-  {% if p.url == page.url %}
-    {% assign prev_idx = forloop.index0 | minus: 1 %}
-    {% assign next_idx = forloop.index0 | plus: 1 %}
-    {% if prev_idx >= 0 %}{% assign prev_post = articles[prev_idx] %}{% endif %}
-    {% if next_idx < articles.size %}{% assign next_post = articles[next_idx] %}{% endif %}
-    {% break %}
-  {% endif %}
-{% endfor %}
+{% assign prev_post = page.previous %}
+{% assign next_post = page.next %}
 
 <article class="wrap note">
   <header class="note-head">

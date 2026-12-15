@@ -2,7 +2,7 @@
 layout: null
 ---
 <?xml version="1.0" encoding="utf-8"?>
-{%- assign feed_posts = site.pages | where: "layout", "post" | where_exp: "p", "p.draft != true" | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
+{%- assign feed_posts = site.posts %}
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang | default: 'zh-Hant' }}">
   <title>{{ site.title | xml_escape }}</title>
   <subtitle>系統現代化、後端架構、品質工程與開發實務筆記。</subtitle>
@@ -24,7 +24,7 @@ layout: null
     {%- if summary %}
     <summary>{{ summary | xml_escape }}</summary>
     {%- endif %}
-    <content type="html">{{ p.content | markdownify | xml_escape }}</content>
+    <content type="html">{{ p.content | xml_escape }}</content>
   </entry>
   {%- endfor %}
 </feed>

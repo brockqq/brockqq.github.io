@@ -318,7 +318,7 @@ footer .links{margin-top:14px}
     </div>
   </section>
 
-  {% assign recent_posts = site.pages | where: "layout", "post" | where_exp: "p", "p.draft != true" | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
+  {% assign recent_posts = site.posts %}
   {% if recent_posts.size > 0 %}
   <section id="writing">
     <div class="wrap">
